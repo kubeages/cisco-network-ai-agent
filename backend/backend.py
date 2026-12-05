@@ -336,11 +336,12 @@ LOCAL_LLM_URL = os.getenv("LOCAL_LLM_URL")
 LOCAL_LLM_TOKEN = os.getenv("LOCAL_LLM_TOKEN")  # Bearer token for authenticated LLM endpoints
 # Model name advertised to the OpenAI-compatible local endpoint. Cluster-portable: defaults
 # to mistral-nemo-12b for the original fp-ocp deployment; the ocpai-02 deployment overrides
-# to qwen3.8-27b. Switch via LOCAL_LLM_MODEL env var in the backend Deployment.
+# to gemma-4-26b-a4b. Switch via LOCAL_LLM_MODEL env var in the backend Deployment.
 LOCAL_LLM_MODEL = os.getenv("LOCAL_LLM_MODEL", "mistral-nemo-12b")
-# Qwen3 family ships in "thinking" mode by default, emitting a <think>...</think> block
-# before the answer — 2-5x latency. Off by default for chat UX; opt-in for cases where
-# explicit reasoning would help. Only applied when talking to a vLLM-compatible endpoint.
+# Some model families can run in a "thinking" mode that emits a reasoning block before
+# the answer — 2-5x latency. Kept off for chat UX (Gemma 4 already has it off by default);
+# opt-in for cases where explicit reasoning would help. Only applied when talking to a
+# vLLM-compatible endpoint.
 LOCAL_LLM_DISABLE_THINKING = os.getenv("LOCAL_LLM_DISABLE_THINKING", "true").lower() == "true"
 _LOCAL_LLM_EXTRA_BODY = (
     {"chat_template_kwargs": {"enable_thinking": False}}

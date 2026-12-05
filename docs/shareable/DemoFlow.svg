@@ -112,7 +112,7 @@
   <!-- Step 4: LLM -->
   <rect x="500" y="530" width="260" height="90" class="box-llm"/>
   <text x="630" y="562" text-anchor="middle" class="title">③ LLM synthesis</text>
-  <text x="630" y="582" text-anchor="middle" class="subtitle">Qwen 3.6 27B on vLLM</text>
+  <text x="630" y="582" text-anchor="middle" class="subtitle">Gemma 4 26B on vLLM</text>
   <text x="630" y="600" text-anchor="middle" class="subtitle">context + question → answer</text>
 
   <line x1="760" y1="575" x2="820" y2="575" class="link" marker-end="url(#arr)"/>

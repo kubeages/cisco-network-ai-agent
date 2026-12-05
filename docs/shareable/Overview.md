@@ -36,7 +36,7 @@ The backend routes each user question to the best data source at runtime.
 - **Live *and* historical data.** Neo4j gives you fast graph queries over
   a fresh snapshot; MCP gives you live per-tool call for questions the
   graph can't answer.
-- **Runs on your cluster.** LLM (Qwen 3.6 27B) served by vLLM inside the
+- **Runs on your cluster.** LLM (Gemma 4 26B) served by vLLM inside the
   same OpenShift cluster — no prompts or credentials leave your network.
 - **Prompt & response inspection.** Every turn is filtered through Cisco
   AI Defense (SaaS or on-prem) with a policy configured in the AI Defense

@@ -115,7 +115,7 @@ Show `docs/shareable/PlatformArchitecture.svg`.
 **Point:** Seven workloads, one namespace. The ingestor bulk-loads Neo4j
 every 5 minutes via direct REST. The backend uses the MCP path for live
 tool calls. Everything talks to the vLLM sidecar for LLM inference —
-Qwen 3.6 27B by default, swappable via env var. A single
+Gemma 4 26B by default, swappable via env var. A single
 `openshift/deploy.sh` brings the whole stack up on any OpenShift 4
 cluster.
 

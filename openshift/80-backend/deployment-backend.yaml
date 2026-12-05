@@ -41,7 +41,7 @@ spec:
               key: neo4j-password
               name: gbaia-secrets
         - name: LOCAL_LLM_URL
-          value: http://qwen38-27b-02.runai-shared-models.svc:80/v1
+          value: http://gemma4-26b-a4b-02.runai-shared-models.svc:80/v1
         - name: LOCAL_LLM_TOKEN
           valueFrom:
             secretKeyRef:
@@ -84,7 +84,7 @@ spec:
         - name: INTERSIGHT_MCP_URL
           value: http://gbaia-intersight-mcp:3000
         - name: LOCAL_LLM_MODEL
-          value: qwen3.8-27b
+          value: gemma-4-26b-a4b
         - name: MCP_TOKEN
           valueFrom:
             secretKeyRef:

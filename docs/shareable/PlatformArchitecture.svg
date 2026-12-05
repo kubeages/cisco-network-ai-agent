@@ -96,7 +96,7 @@
   <text x="985" y="430" text-anchor="middle" class="kind">console-managed policy</text>
 
   <rect x="1140" y="350" width="220" height="90" class="box-data"/>
-  <text x="1250" y="378" text-anchor="middle" class="title">vLLM · Qwen 3.6 27B</text>
+  <text x="1250" y="378" text-anchor="middle" class="title">vLLM · Gemma 4 26B</text>
   <text x="1250" y="398" text-anchor="middle" class="subtitle">shared model service</text>
   <text x="1250" y="416" text-anchor="middle" class="kind">OpenAI-compatible /v1</text>
   <text x="1250" y="430" text-anchor="middle" class="kind">thinking disabled by default</text>
