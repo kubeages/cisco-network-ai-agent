@@ -549,6 +549,10 @@ CYPHER_GENERATION_TEMPLATE = """Generate a Cypher query. Output ONLY the query, 
 4. Use only ONE RETURN statement at the end of the query
 5. NEVER use relationship patterns like (n)-[:REL]->(m) inside RETURN clause
 6. Property filters go in WHERE clause, not inline in MATCH (except for simple node property matches)
+7. NEVER nest an aggregate inside another aggregate (no collect(...) or count(...) inside
+   collect(...)). To list items per group, return ONE ROW PER GROUP: put the group key
+   (e.g. t.name) in RETURN next to a single collect(). Do not add a grand-total column;
+   the number of rows is the total.
 
 === COMMON ERRORS TO AVOID ===
 ❌ WRONG: RETURN n.name, (n)-[:HAS_FAULT]->(f)
@@ -559,6 +563,9 @@ CYPHER_GENERATION_TEMPLATE = """Generate a Cypher query. Output ONLY the query, 
 
 ❌ WRONG: RETURN n.name WHERE n.role = 'leaf'
 ✅ RIGHT: MATCH (n) WHERE n.role = 'leaf' RETURN n.name
+
+❌ WRONG: RETURN count(t) AS total, collect({{tenant: t.name, vrfs: collect(vrf.name)}})
+✅ RIGHT: RETURN t.name AS tenant, collect(DISTINCT vrf.name) AS vrfs
 
 === KEY RELATIONSHIPS ===
 - Node -[:BELONGS_TO]-> Fabric (nodes belong to fabrics)
@@ -766,6 +773,15 @@ MATCH (e:Endpoint)-[:MEMBER_OF]->(epg:EPG {{name: 'nodes'}})
 OPTIONAL MATCH (s:IntersightServer)-[:CONNECTED_TO]->(e)
 RETURN e.mac AS mac, e.ip AS ip, s.name AS server
 ORDER BY e.ip
+
+EXAMPLE 21 - Count of ALL entities plus a per-entity list (one row per entity, the row
+count is the total - never wrap a collect() inside another collect()):
+Question: "How many tenants are there and what VRFs do they have?"
+MATCH (t:Tenant)
+OPTIONAL MATCH (t)-[:HAS_VRF]->(vrf:VRF)
+RETURN t.name AS tenant, count(DISTINCT vrf) AS vrf_count,
+       collect(DISTINCT vrf.name) AS vrfs
+ORDER BY tenant
 
 Schema:
 {schema}
